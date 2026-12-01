@@ -12,6 +12,7 @@ import {
     StepTypeEnum,
 } from '@cloudbeat/types';
 import { v4 as uuidv4 } from 'uuid';
+import { GherkinDocument, GherkinFeatureChild, GherkinScenario, Pickle } from './types';
 
 const CB_TEST_RESULT_FILE_NAME = '.CB_TEST_RESULTS.json';
 
@@ -259,4 +260,43 @@ export function addPlaywrightStepsAndScreenshotFromAttachments(cbStepResult: CbS
             cbStepResult.screenShot = attachment.body;
         }
     }
+}
+
+export interface ExampleParameter {
+    name: string;
+    value: string;
+}
+
+/**
+ * The Examples row a Scenario Outline pickle was made from, as name/value pairs in column order
+ * (e.g. [{ name: 'roast', value: 'velvet-dusk' }, { name: 'bags', value: '2' }]). Undefined for a plain scenario.
+ * CloudBeat stores it in the case context as "parameters" and reports it, e.g. to Xray as an iteration's data.
+ */
+export function getExampleParameters(pickle: Pickle, gherkinDocument: GherkinDocument): ExampleParameter[] | undefined {
+    const [scenarioId, rowId] = pickle.astNodeIds || [];
+    if (!scenarioId || !rowId) {
+        return undefined;
+    }
+    const scenario = findScenario(gherkinDocument.feature?.children || [], scenarioId);
+    for (const examples of scenario?.examples || []) {
+        const row = (examples.tableBody || []).find(r => r.id === rowId);
+        if (row) {
+            const header = examples.tableHeader?.cells || [];
+            return header.map((cell, index) => ({ name: cell.value, value: row.cells[index]?.value ?? '' }));
+        }
+    }
+    return undefined;
+}
+
+function findScenario(children: GherkinFeatureChild[], id: string): GherkinScenario | undefined {
+    for (const child of children) {
+        if (child.scenario?.id === id) {
+            return child.scenario;
+        }
+        const inRule = findScenario(child.rule?.children || [], id);
+        if (inRule) {
+            return inRule;
+        }
+    }
+    return undefined;
 }
