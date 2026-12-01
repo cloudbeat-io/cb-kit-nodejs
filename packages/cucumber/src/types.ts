@@ -137,6 +137,7 @@ export interface GherkinScenarioExample {
         }[];
     };
     tableBody: {
+        id?: string;
         location: GherkinDocumentLocation;
         cells: {
             location: GherkinDocumentLocation;
@@ -146,6 +147,7 @@ export interface GherkinScenarioExample {
 }
 
 export interface GherkinScenario {
+    id?: string;
     location: GherkinDocumentLocation;
     tags: GherkinTag[];
     keyword: string;
@@ -157,7 +159,8 @@ export interface GherkinScenario {
 
 export interface GherkinFeatureChild {
     scenario?: GherkinScenario;
-    // background?, rule? etc. could be added here
+    rule?: { children?: GherkinFeatureChild[] };
+    // background? etc. could be added here
 }
 
 export interface GherkinFeature {
@@ -212,6 +215,8 @@ export interface Pickle {
     steps: PickleStep[];
     tags: PickleTag[];
     locations: PickleLocation[];
+    /** The Gherkin nodes this pickle comes from: the scenario, then, for a Scenario Outline, its Examples row. */
+    astNodeIds?: string[];
 }
 
 export interface TestRunStarted {
