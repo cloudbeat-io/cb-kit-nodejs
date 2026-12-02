@@ -19,6 +19,7 @@ import {
     determineTestCaseStatus,
     generateId,
     generateResultFile,
+    getExampleParameters,
     getFailureFromException,
     getFailureFromMessage,
     getGherkinStepExtraType,
@@ -163,6 +164,10 @@ class CbCucumberReporter extends Formatter {
             reRunCount: 0,
             steps: [],
         };
+        const parameters = getExampleParameters(pickle, gherkinDocument);
+        if (parameters) {
+            cbCaseResult.context = { parameters };
+        }
         this.pendingCbCaseMap.set(testCase.id, cbCaseResult);
         const cbParentSuite = this.startedCbSuiteMap.get(gherkinDocument.uri);
         await this.sendCaseStatus(cbCaseResult, RunStatusEnum.Pending, cbParentSuite);
