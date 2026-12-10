@@ -1,6 +1,6 @@
 {
   "name": "@cloudbeat/playwright",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "CloudBeat Reporter for Playwright",
   "keywords": [
     "cloudbeat",
@@ -31,7 +31,7 @@
   "dependencies": {
     "@playwright/test": "^1.48.2",
     "@cloudbeat/types": "1.0.8",
-    "@cloudbeat/client": "2.3.0",
+    "@cloudbeat/client": "2.4.0",
     "debug": "^4.4.3",
     "moment": "^2.31.0",
     "socket.io-client": "^4.8.4",
