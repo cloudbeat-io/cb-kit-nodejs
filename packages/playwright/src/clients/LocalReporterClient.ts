@@ -216,12 +216,12 @@ export class LocalReporterClient implements CbReporterClient {
                 // ack timeout (or disconnect in the middle) - try again.
                 // anything else (e.g. non-serializable payload) is not recoverable
                 if (!e || e.message !== 'operation has timed out') {
-                    console.error(`[CloudBeat] Failed to send '${eventName}' event:`, e);
+                    console.error('[CloudBeat] Failed to send \'%s\' event:', eventName, e);
                     return false;
                 }
             }
         }
-        console.error(`[CloudBeat] Timed out sending '${eventName}' event to the agent`);
+        console.error('[CloudBeat] Timed out sending \'%s\' event to the agent', eventName);
         return false;
     }
 

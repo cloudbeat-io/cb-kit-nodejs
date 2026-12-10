@@ -1,6 +1,6 @@
 {
   "name": "@cloudbeat/cucumber",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "description": "CloudBeat Test Reporting Kit for Cucumber.js",
   "keywords": [
     "cloudbeat",
@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@cloudbeat/types": "1.0.8",
-    "@cloudbeat/client": "2.4.0",
+    "@cloudbeat/client": "2.4.1",
     "debug": "^4.4.3",
     "moment": "^2.31.0",
     "uuid": "^9.0.1"
