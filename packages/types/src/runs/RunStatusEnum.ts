@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-shadow
 export enum RunStatusEnum {
     Pending = 0,
     Initializing = 1,

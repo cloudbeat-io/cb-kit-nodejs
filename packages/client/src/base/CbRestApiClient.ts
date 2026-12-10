@@ -4,7 +4,6 @@ import Debug from 'debug';
 
 const debug = Debug('RuntimeApi');
 
-// eslint-disable-next-line no-shadow
 export enum AuthenticationType {
     Bearer,
     ApiKey
@@ -57,7 +56,7 @@ export class CbRestApiClient {
         return data;
     };
 
-    protected _handleError = (error: any) => Promise.reject(error);
+    protected _handleError = (error: any) => Promise.reject(error as Error);
 
     private _initializeRequestInterceptor = () => {
         this.instance.interceptors.request.use(

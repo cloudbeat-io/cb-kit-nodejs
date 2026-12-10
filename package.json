@@ -3,19 +3,20 @@
   "private": true,
   "version": "2.0.0",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "^20.19.19",
-    "@typescript-eslint/eslint-plugin": "^6.7.0",
-    "@typescript-eslint/parser": "^6.7.0",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-import": "^2.28.1",
-    "eslint-plugin-jsdoc": "^46.6.0",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import-x": "^4.19.0",
     "eslint-plugin-no-null": "^1.0.2",
     "eslint-plugin-prefer-arrow": "^1.2.3",
+    "globals": "^17.15.0",
     "husky": "^8.0.3",
     "lerna": "7.4.2",
-    "rimraf": "6.1.3",
-    "typescript": "^5.2.2"
+    "rimraf": "6.1.4",
+    "typescript": "^5.2.2",
+    "typescript-eslint": "^8.75.0"
   },
   "workspaces": [
     "packages/*"
@@ -35,7 +36,7 @@
     "build:cypress": "lerna run build --scope @cloudbeat/cypress",
     "build:playwright": "lerna run build --scope @cloudbeat/playwright",
     "build:cucumber": "lerna run build --scope @cloudbeat/cucumber",
-    "eslint": "[ \"$CI\" = true ] && eslint --quiet -f codeframe --ext ts,tsx . || eslint --ext ts,tsx .",
+    "eslint": "[ \"$CI\" = true ] && eslint --quiet \"**/*.{ts,tsx}\" || eslint \"**/*.{ts,tsx}\"",
     "tsc": "tsc -p ."
   }
 }

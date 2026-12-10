@@ -90,7 +90,7 @@ function getLocationFromStackTrace(stackTrace: string | undefined): string | und
     return undefined;
 }
 
-export function getFailureFromException(exception: any, defaultErrorType?: string | undefined): FailureResult | undefined {
+export function getFailureFromException(exception: any, defaultErrorType?: string): FailureResult | undefined {
     if (!exception) {
         return undefined;
     }
