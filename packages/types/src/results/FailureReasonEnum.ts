@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-shadow
 export enum FailureReasonEnum {
     FlakyTest = 1,
     Environment = 2,

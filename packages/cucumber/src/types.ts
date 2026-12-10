@@ -195,6 +195,7 @@ interface PickleTag {
     location: PickleLocation;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface PickleStepArgument {
     // Can be expanded to DocString or DataTable if handling those
 }
